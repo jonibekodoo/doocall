@@ -167,7 +167,13 @@ services:
       dockerfile: Dockerfile.prod
       args:
         DOMAIN_ROOT: ${DOMAIN_ROOT}
-    env_file: .env
+    # Faqat frontend'ga kerakli qiymatlar — .env (DB, to'lov, MinIO sirlari) bu konteynerga BERILMAYDI.
+    # 2026-12-21 hodisasi: Next.js RCE orqali kirgan hujumchi frontend muhitidagi barcha sirlarni ko'rgan.
+    environment:
+      DOMAIN_ROOT: ${DOMAIN_ROOT}
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-}
+      NEXT_PUBLIC_APP_DOMAIN: ${NEXT_PUBLIC_APP_DOMAIN:-}
+      TZ: ${TZ:-Asia/Tashkent}
     <<: *restart
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]
