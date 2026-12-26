@@ -359,7 +359,7 @@ DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "no-reply@doocall.local")
 # ── Business config (values pinned by master spec §10 — placeholders here) ──
 TRIAL_DAYS = env_int("TRIAL_DAYS", 14)
 DEFAULT_PRICE_PER_OPERATOR_UZS = env_int("DEFAULT_PRICE_PER_OPERATOR_UZS", 50000)
-AUDIO_MAX_MB = env_int("AUDIO_MAX_MB", 20)
+AUDIO_MAX_MB = env_int("AUDIO_MAX_MB", 100)
 
 # ── Domains ────────────────────────────────────────────────────────────────
 DOMAIN_ROOT = env("DOMAIN_ROOT", "localhost")

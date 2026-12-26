@@ -7,7 +7,7 @@ server {
     server_name ${JPRQ_LANDING_HOST};
     access_log /var/log/nginx/access.log masked;
 
-    client_max_body_size 25m;
+    client_max_body_size 140m;  # Base64 audio uploads: AUDIO_MAX_MB=100 → ~134 MB body
 
     # Remote Dial: device WebSocket → ASGI `ws` service. Exact match, so
     # every other /api/ path below keeps going to gunicorn.
@@ -54,7 +54,7 @@ server {
     server_name ${JPRQ_APP_HOST};
     access_log /var/log/nginx/access.log masked;
 
-    client_max_body_size 25m;
+    client_max_body_size 140m;  # Base64 audio uploads: AUDIO_MAX_MB=100 → ~134 MB body
 
     location = / {
         return 302 /cabinet;

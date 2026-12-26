@@ -25,7 +25,7 @@ docs: **`/api/docs/`** (Swagger UI), schema at **`/api/schema/`**.
 | **`SUBSCRIPTION_INACTIVE`** | **402** | **NEW: company suspended, or trial expired — on every endpoint incl. `/auth`** |
 | `DUPLICATE_CALL_ID` | 409 | `/upload` with an existing `call_id` (body: `status: "already_exists"`, `call_id`) |
 | `MISSING_FIELD` | 400 | Required field absent/invalid (message lists field names), bad Base64, bad datetime format |
-| `AUDIO_TOO_LARGE` | 413 | Decoded audio > `AUDIO_MAX_MB` (default 20MB); no CDR row is created |
+| `AUDIO_TOO_LARGE` | 413 | Decoded audio > `AUDIO_MAX_MB` (default 100MB; nginx body cap 140m); no CDR row is created |
 | `THROTTLED` | 429 | Rate limit exceeded |
 | `SERVER_ERROR` | 500 | Unexpected failure |
 
